@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.heatic.stepora.ui.fragment.HomeFragment"
+        android:label="Home" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.heatic.stepora.ui.fragment.HistoryFragment"
+        android:label="History" />
+
+    <fragment
+        android:id="@+id/goalsFragment"
+        android:name="com.heatic.stepora.ui.fragment.GoalsFragment"
+        android:label="Goals" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.heatic.stepora.ui.fragment.SettingsFragment"
+        android:label="Settings" />
+
+</navigation>
