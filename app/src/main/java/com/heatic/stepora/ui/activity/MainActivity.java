@@ -1,5 +1,6 @@
 package com.heatic.stepora.ui.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -13,6 +14,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.heatic.stepora.R;
 import com.heatic.stepora.databinding.ActivityMainBinding;
+import com.heatic.stepora.service.StepCounterService;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,6 +28,14 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        Intent serviceIntent = new Intent(this, StepCounterService.class);
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent);
+        } else {
+            startService(serviceIntent);
+        }
 
         setupNavigation();
         setupInsets();
